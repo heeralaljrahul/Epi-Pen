@@ -3,15 +3,15 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Threading;
 using EpicInk.Core.Interfaces;
-using EpicInk.Core.Models;
 using EpicInk.UI.ViewModels;
 
 namespace EpicInk.UI.Views;
 
 /// <summary>
-/// The floating tool palette. Code-behind is limited to view concerns:
-/// dragging, position persistence, auto-dimming when idle, and hiding
-/// during screen captures.
+/// The floating tool palette, styled after Epic Pen: a narrow vertical strip
+/// with flat icons, flyout strips and a color block at the bottom. Code-behind
+/// is limited to view concerns: dragging via the logo, position persistence,
+/// auto-dimming when idle, and hiding during screen captures.
 /// </summary>
 public partial class ToolbarWindow : Window
 {
@@ -61,21 +61,47 @@ public partial class ToolbarWindow : Window
         }
         else
         {
-            // Default: vertically centered at the left edge of the primary monitor.
+            // Default: top-left of the primary monitor, like Epic Pen.
             Left = 24;
-            Top = (SystemParameters.PrimaryScreenHeight - ActualHeight) / 2;
+            Top = 24;
         }
     }
 
-    private void OnDragGripMouseDown(object sender, MouseButtonEventArgs e)
+    /// <summary>
+    /// The logo doubles as drag handle and menu button: a press that barely
+    /// moves the window is a click and opens the menu.
+    /// </summary>
+    private void OnLogoMouseDown(object sender, MouseButtonEventArgs e)
     {
         if (e.LeftButton != MouseButtonState.Pressed)
         {
             return;
         }
 
-        DragMove(); // Blocks until the drag finishes.
-        _viewModel.SaveToolbarPosition(Left, Top);
+        double startLeft = Left;
+        double startTop = Top;
+
+        DragMove(); // Blocks until the button is released.
+
+        if (Math.Abs(Left - startLeft) < 3 && Math.Abs(Top - startTop) < 3)
+        {
+            MenuPopup.IsOpen = true;
+        }
+        else
+        {
+            _viewModel.SaveToolbarPosition(Left, Top);
+        }
+    }
+
+    /// <summary>Right-clicking undo performs redo (menu also offers it).</summary>
+    private void OnUndoRightClick(object sender, MouseButtonEventArgs e)
+    {
+        if (_viewModel.CanRedo)
+        {
+            _viewModel.RedoCommand.Execute(null);
+        }
+
+        e.Handled = true;
     }
 
     /// <summary>Closes the popup a clicked item lives in (popups have no auto-close on click).</summary>

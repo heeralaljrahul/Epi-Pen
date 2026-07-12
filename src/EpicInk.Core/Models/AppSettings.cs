@@ -8,7 +8,7 @@ public sealed class AppSettings
 {
     public bool LaunchOnStartup { get; set; }
 
-    public ThemeMode Theme { get; set; } = ThemeMode.Dark;
+    public ThemeMode Theme { get; set; } = ThemeMode.Light;
 
     /// <summary>Last toolbar position (DIPs, virtual-screen coordinates); null centers on the primary monitor.</summary>
     public PointD? ToolbarPosition { get; set; }
@@ -22,7 +22,7 @@ public sealed class AppSettings
 
     public double PenThickness { get; set; } = 4;
 
-    public double HighlighterThickness { get; set; } = 16;
+    public double HighlighterThickness { get; set; } = 14;
 
     public double EraserSize { get; set; } = 24;
 
@@ -91,24 +91,17 @@ public sealed class AppSettings
     /// <summary>Creates settings pre-populated with the documented defaults.</summary>
     public static AppSettings CreateDefault() => new()
     {
+        // 32 colors, laid out for a 4-column swatch grid (rows of related hues).
         PaletteColors =
         [
-            "#FF000000", // Black
-            "#FFFFFFFF", // White
-            "#FFE53935", // Red
-            "#FF1E88E5", // Blue
-            "#FF43A047", // Green
-            "#FFFDD835", // Yellow
-            "#FFFB8C00", // Orange
-            "#FF8E24AA", // Purple
-            "#FFEC407A", // Pink
-            "#FF6D4C41", // Brown
-            "#FF00ACC1", // Cyan
-            "#FF7CB342", // Light green
-            "#FFFFB300", // Amber
-            "#FF5E35B1", // Deep purple
-            "#FF90A4AE", // Blue grey
-            "#FF757575", // Grey
+            "#FF00C853", "#FF1B5E20", "#FF00BFA5", "#FF004D40", // greens / teals
+            "#FF40C4FF", "#FF2196F3", "#FF0D47A1", "#FF01579B", // blues
+            "#FFFF5252", "#FFF44336", "#FFB71C1C", "#FF880E4F", // reds
+            "#FFEC407A", "#FFAD1457", "#FF9C27B0", "#FF4A148C", // pinks / purples
+            "#FFFFC107", "#FFFF9800", "#FFFF6D00", "#FFE65100", // ambers / oranges
+            "#FFFFEB3B", "#FFF9A825", "#FFCDDC39", "#FF827717", // yellows / limes
+            "#FF8D6E63", "#FF3E2723", "#FF607D8B", "#FF263238", // browns / blue-grays
+            "#FFFFFFFF", "#FFBDBDBD", "#FF616161", "#FF000000", // white → black
         ],
         Hotkeys = new Dictionary<string, string>
         {

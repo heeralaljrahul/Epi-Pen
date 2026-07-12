@@ -25,9 +25,14 @@ Multi-monitor · Global hotkeys · System tray · Auto-start · Dark & light the
 - **Screenshots**: full virtual screen, current monitor, or an interactively selected
   region — saved as PNG/JPG/BMP and optionally copied to the clipboard. Annotations are
   included in the capture.
-- **Undo / redo** with a command-pattern history (configurable depth).
-- **Floating toolbar**: draggable, remembers its position, dims when idle, dark and
-  light themes.
+- **Undo / redo** with a command-pattern history (configurable depth). The toolbar's
+  undo button performs redo on right-click.
+- **Floating toolbar** styled after Epic Pen: a narrow white strip of flat vector
+  icons with a red selection highlight, horizontal flyout strips (fade durations as
+  stopwatch fills, pen sizes as dots, board modes, capture choices), quick CMYK
+  swatches plus a 32-color palette with custom hex input, draggable via the logo
+  (click the logo for the menu), remembers its position, dims when idle. Light theme
+  by default; a dark variant is available in Settings.
 - **Global hotkeys**, fully configurable in Settings.
 - **System tray** icon with quick actions; the app keeps running when the toolbar is
   closed.

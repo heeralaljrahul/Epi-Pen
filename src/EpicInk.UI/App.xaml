@@ -6,8 +6,9 @@
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
         <!-- Index 0 is the theme dictionary and is swapped at runtime by ThemeService. -->
-        <ResourceDictionary Source="Themes/Dark.xaml"/>
+        <ResourceDictionary Source="Themes/Light.xaml"/>
         <ResourceDictionary Source="Themes/Common.xaml"/>
+        <ResourceDictionary Source="Themes/Icons.xaml"/>
       </ResourceDictionary.MergedDictionaries>
     </ResourceDictionary>
   </Application.Resources>

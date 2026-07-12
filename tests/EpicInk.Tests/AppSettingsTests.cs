@@ -18,11 +18,11 @@ public sealed class AppSettingsTests
     {
         AppSettings settings = AppSettings.CreateDefault();
 
-        Assert.Equal(16, settings.PaletteColors.Count);
+        Assert.Equal(32, settings.PaletteColors.Count);
         Assert.Equal(Enum.GetValues<HotkeyAction>().Length, settings.Hotkeys.Count);
         Assert.Equal("Ctrl+Shift+1", settings.GetHotkey(HotkeyAction.ToggleVisibility));
         Assert.Equal("Ctrl+Shift+3", settings.GetHotkey(HotkeyAction.SelectPen));
-        Assert.Equal(ThemeMode.Dark, settings.Theme);
+        Assert.Equal(ThemeMode.Light, settings.Theme);
         Assert.True(settings.UndoHistoryDepth > 0);
     }
 
@@ -31,7 +31,7 @@ public sealed class AppSettingsTests
     {
         AppSettings original = AppSettings.CreateDefault();
         original.LaunchOnStartup = true;
-        original.Theme = ThemeMode.Light;
+        original.Theme = ThemeMode.Dark;
         original.ToolbarPosition = new PointD(120, 340);
         original.LastTool = ToolType.Highlighter;
         original.FadeMode = FadeMode.Medium;
@@ -43,7 +43,7 @@ public sealed class AppSettingsTests
 
         Assert.NotNull(restored);
         Assert.True(restored.LaunchOnStartup);
-        Assert.Equal(ThemeMode.Light, restored.Theme);
+        Assert.Equal(ThemeMode.Dark, restored.Theme);
         Assert.Equal(new PointD(120, 340), restored.ToolbarPosition);
         Assert.Equal(ToolType.Highlighter, restored.LastTool);
         Assert.Equal(FadeMode.Medium, restored.FadeMode);

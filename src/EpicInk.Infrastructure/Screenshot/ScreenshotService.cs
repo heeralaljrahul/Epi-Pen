@@ -45,6 +45,34 @@ public sealed class ScreenshotService(ISettingsService settings, ILogService log
         return CaptureAsync(bounds, cancellationToken);
     }
 
+    /// <inheritdoc />
+    public Task<ScreenshotResult> CaptureVirtualScreenToClipboardAsync(CancellationToken cancellationToken = default)
+    {
+        Rectangle bounds = SystemInformation.VirtualScreen;
+        if (bounds.Width <= 0 || bounds.Height <= 0)
+        {
+            return Task.FromResult(ScreenshotResult.Fail("The capture region is empty."));
+        }
+
+        try
+        {
+            using var bitmap = new Bitmap(bounds.Width, bounds.Height, PixelFormat.Format32bppArgb);
+            using (Graphics graphics = Graphics.FromImage(bitmap))
+            {
+                graphics.CopyFromScreen(bounds.Left, bounds.Top, 0, 0, bounds.Size, CaptureOperation);
+            }
+
+            Clipboard.SetImage(bitmap);
+            log.Info("Screenshot: full screen copied to the clipboard.");
+            return Task.FromResult(ScreenshotResult.ClipboardOnly());
+        }
+        catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or System.Runtime.InteropServices.ExternalException)
+        {
+            log.Error("Screenshot: clipboard capture failed.", ex);
+            return Task.FromResult(ScreenshotResult.Fail(ex.Message));
+        }
+    }
+
     private async Task<ScreenshotResult> CaptureAsync(Rectangle bounds, CancellationToken cancellationToken)
     {
         if (bounds.Width <= 0 || bounds.Height <= 0)

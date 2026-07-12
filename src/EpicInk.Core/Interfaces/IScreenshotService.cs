@@ -10,6 +10,9 @@ public sealed record ScreenshotResult(bool Success, string? FilePath, string? Er
 {
     public static ScreenshotResult Ok(string path) => new(true, path, null);
 
+    /// <summary>A successful clipboard-only capture (no file written).</summary>
+    public static ScreenshotResult ClipboardOnly() => new(true, null, null);
+
     public static ScreenshotResult Fail(string error) => new(false, null, error);
 }
 
@@ -27,4 +30,10 @@ public interface IScreenshotService
 
     /// <summary>Captures an arbitrary rectangular region.</summary>
     Task<ScreenshotResult> CaptureRegionAsync(RectD deviceRegion, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Captures the entire virtual desktop directly to the clipboard without
+    /// writing a file (the toolbar's clipboard button).
+    /// </summary>
+    Task<ScreenshotResult> CaptureVirtualScreenToClipboardAsync(CancellationToken cancellationToken = default);
 }

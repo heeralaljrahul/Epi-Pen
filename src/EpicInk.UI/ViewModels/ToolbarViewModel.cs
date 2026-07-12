@@ -109,16 +109,16 @@ public sealed partial class ToolbarViewModel : ObservableObject
     /// <summary>Recently applied custom colors, newest first.</summary>
     public ObservableCollection<string> RecentColors { get; }
 
-    /// <summary>Pen size presets in DIPs.</summary>
-    public IReadOnlyList<double> PenSizes { get; } = [1, 2, 4, 8, 12, 16, 24];
-
-    /// <summary>All fade modes, for the fade popup.</summary>
-    public IReadOnlyList<FadeMode> FadeModes { get; } =
-        [FadeMode.Disabled, FadeMode.Short, FadeMode.Medium, FadeMode.Long, FadeMode.VeryLong];
-
     public bool CanUndo => _undoRedo.CanUndo;
 
     public bool CanRedo => _undoRedo.CanRedo;
+
+    /// <summary>Whether the Text tool is active (shows the font options row).</summary>
+    public bool IsTextToolSelected => SelectedTool == ToolType.Text;
+
+    /// <summary>Whether any tool hosted in the shapes flyout is active (highlights its button).</summary>
+    public bool IsShapeOrTextToolSelected => SelectedTool
+        is ToolType.Text or ToolType.Line or ToolType.Rectangle or ToolType.Ellipse or ToolType.Arrow;
 
     [RelayCommand]
     private void SelectTool(ToolType tool) => SelectedTool = tool;
@@ -168,12 +168,6 @@ public sealed partial class ToolbarViewModel : ObservableObject
     [RelayCommand]
     private void SelectColor(string colorHex) => SelectedColorHex = colorHex;
 
-    [RelayCommand]
-    private void SelectSize(double size) => SelectedThickness = size;
-
-    [RelayCommand]
-    private void SelectFadeMode(FadeMode mode) => FadeMode = mode;
-
     /// <summary>Applies the hex color typed into the custom color box.</summary>
     [RelayCommand]
     private void ApplyCustomHex()
@@ -213,6 +207,11 @@ public sealed partial class ToolbarViewModel : ObservableObject
     [RelayCommand]
     private Task CaptureActiveMonitorAsync() =>
         RunCaptureAsync(() => _screenshots.CaptureMonitorAtPointAsync(_cursor.GetCursorPosition()));
+
+    /// <summary>The clipboard toolbar button: full-screen capture straight to the clipboard.</summary>
+    [RelayCommand]
+    private Task CaptureToClipboardAsync() =>
+        RunCaptureAsync(() => _screenshots.CaptureVirtualScreenToClipboardAsync());
 
     /// <summary>Starts interactive region capture on the overlay.</summary>
     [RelayCommand]
@@ -287,7 +286,9 @@ public sealed partial class ToolbarViewModel : ObservableObject
     {
         if (result.Success)
         {
-            _tray.ShowNotification("Screenshot saved", result.FilePath ?? string.Empty);
+            _tray.ShowNotification(
+                result.FilePath is null ? "Screenshot copied" : "Screenshot saved",
+                result.FilePath ?? "The capture is on the clipboard.");
         }
         else
         {
@@ -339,6 +340,9 @@ public sealed partial class ToolbarViewModel : ObservableObject
 
         // Restore the size remembered for this tool.
         SelectedThickness = _toolState.GetThickness(value);
+
+        OnPropertyChanged(nameof(IsTextToolSelected));
+        OnPropertyChanged(nameof(IsShapeOrTextToolSelected));
     }
 
     partial void OnSelectedColorHexChanged(string value)

@@ -13,7 +13,7 @@ public sealed class ToolStateService : IToolStateService
     private readonly Dictionary<ToolType, double> _thicknessByTool = new()
     {
         [ToolType.Pen] = 4,
-        [ToolType.Highlighter] = 16,
+        [ToolType.Highlighter] = 14,
         [ToolType.Line] = 4,
         [ToolType.Rectangle] = 4,
         [ToolType.Ellipse] = 4,
