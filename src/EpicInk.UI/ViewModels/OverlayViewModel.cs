@@ -74,6 +74,10 @@ public sealed partial class OverlayViewModel : ObservableObject
     [ObservableProperty]
     private ToolType currentTool;
 
+    /// <summary>The current ink color (mirrored so the view can tint the tool cursor).</summary>
+    [ObservableProperty]
+    private string currentColorHex = "#FFE53935";
+
     /// <summary>Diameter of the highlight-cursor halo in DIPs.</summary>
     public double HighlightCursorSize { get; set; } = 64;
 
@@ -175,6 +179,12 @@ public sealed partial class OverlayViewModel : ObservableObject
         LiveStrokeChanged?.Invoke(null);
         CommitErase();
     }
+
+    /// <summary>
+    /// Escape hatch: returns to the click-through Cursor tool so the user can
+    /// always get their desktop back.
+    /// </summary>
+    public void SwitchToCursor() => _toolState.CurrentTool = ToolType.Cursor;
 
     /// <summary>Commits text entered through the inline editor.</summary>
     public void CommitText(string text, PointD position)
@@ -280,6 +290,7 @@ public sealed partial class OverlayViewModel : ObservableObject
     private void RecomputeDerivedState()
     {
         CurrentTool = _toolState.CurrentTool;
+        CurrentColorHex = _toolState.ColorHex;
         Whiteboard = _toolState.Whiteboard;
         InkVisible = _toolState.InkVisible;
         HighlightCursorEnabled = _toolState.HighlightCursorEnabled;

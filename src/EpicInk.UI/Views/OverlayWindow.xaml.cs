@@ -9,6 +9,7 @@ using System.Windows.Threading;
 using EpicInk.Core.Interfaces;
 using EpicInk.Core.Models;
 using EpicInk.UI.Rendering;
+using EpicInk.UI.Services;
 using EpicInk.UI.ViewModels;
 
 namespace EpicInk.UI.Views;
@@ -28,6 +29,7 @@ public partial class OverlayWindow : Window
     private readonly ICursorService _cursor;
     private readonly ISettingsService _settings;
     private readonly IToolStateService _toolState;
+    private readonly IToolCursorFactory _cursorFactory;
     private readonly DispatcherTimer _haloTimer;
 
     private nint _hwnd;
@@ -43,6 +45,7 @@ public partial class OverlayWindow : Window
         ICursorService cursor,
         ISettingsService settings,
         IToolStateService toolState,
+        IToolCursorFactory cursorFactory,
         IAnnotationService annotations,
         IFadeInkService fade,
         IClock clock)
@@ -54,6 +57,7 @@ public partial class OverlayWindow : Window
         _cursor = cursor;
         _settings = settings;
         _toolState = toolState;
+        _cursorFactory = cursorFactory;
         DataContext = viewModel;
 
         InkCanvas.Attach(annotations, fade, clock);
@@ -212,14 +216,21 @@ public partial class OverlayWindow : Window
             CancelTextEditor();
             e.Handled = true;
         }
+        else
+        {
+            // Nothing in progress: Escape is the panic button that hands the
+            // desktop back by switching to the click-through Cursor tool.
+            _viewModel.SwitchToCursor();
+            e.Handled = true;
+        }
     }
 
     /// <summary>
     /// Pressure-ready input: stylus contacts report real pressure, mouse input
     /// reports 1. Stored per point so a pressure-sensitive brush can use it later.
     /// </summary>
-    private static float GetPressure(MouseEventArgs e) =>
-        e.StylusDevice?.GetStylusPoints(null) is { Count: > 0 } points
+    private float GetPressure(MouseEventArgs e) =>
+        e.StylusDevice is { } stylus && stylus.GetStylusPoints(this) is { Count: > 0 } points
             ? points[^1].PressureFactor
             : 1f;
 
@@ -356,6 +367,7 @@ public partial class OverlayWindow : Window
                 ApplyHighlightCursor();
                 break;
             case nameof(OverlayViewModel.CurrentTool):
+            case nameof(OverlayViewModel.CurrentColorHex):
             case nameof(OverlayViewModel.IsRegionSelectActive):
                 ApplyToolCursor();
                 break;
@@ -441,16 +453,12 @@ public partial class OverlayWindow : Window
         Canvas.SetTop(CursorHalo, local.Y - size / 2);
     }
 
+    /// <summary>The pointer becomes the active tool: pencil, marker, eraser, …</summary>
     private void ApplyToolCursor()
     {
         Cursor = _viewModel.IsRegionSelectActive
             ? Cursors.Cross
-            : _viewModel.CurrentTool switch
-            {
-                ToolType.Cursor => Cursors.Arrow,
-                ToolType.Text => Cursors.IBeam,
-                _ => Cursors.Cross,
-            };
+            : _cursorFactory.GetCursor(_viewModel.CurrentTool, _viewModel.CurrentColorHex);
     }
 
     private static SolidColorBrush CreateFrozenBrush(Color color)

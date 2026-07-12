@@ -24,10 +24,27 @@ public partial class App : Application
 {
     private ServiceProvider? _services;
     private ILogService? _log;
+    private Mutex? _instanceMutex;
+    private int _dispatcherExceptionCount;
 
     protected override async void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+
+        // A second instance would fight the first over hotkeys and stack a
+        // second invisible overlay on top — refuse to start instead.
+        _instanceMutex = new Mutex(initiallyOwned: true, @"Local\EpicInk.SingleInstance", out bool isFirstInstance);
+        if (!isFirstInstance)
+        {
+            MessageBox.Show(
+                "EpicInk is already running — look for its icon in the system tray.",
+                "EpicInk",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
+            Shutdown();
+            return;
+        }
+
         RegisterGlobalExceptionHandlers();
 
         _services = ConfigureServices();
@@ -81,6 +98,7 @@ public partial class App : Application
         finally
         {
             _services?.Dispose();
+            _instanceMutex?.Dispose();
         }
 
         base.OnExit(e);
@@ -110,6 +128,7 @@ public partial class App : Application
         // UI.
         services.AddSingleton<IThemeService, ThemeService>();
         services.AddSingleton<IDialogService, DialogService>();
+        services.AddSingleton<IToolCursorFactory, ToolCursorFactory>();
         services.AddSingleton<OverlayViewModel>();
         services.AddSingleton<ToolbarViewModel>();
         services.AddTransient<SettingsViewModel>();
@@ -201,7 +220,14 @@ public partial class App : Application
     {
         _log?.Error("Unhandled UI exception.", e.Exception);
 
-        // Keep the app alive for non-fatal UI errors; annotations are precious.
+        // Keep the app alive for occasional non-fatal UI errors, but a storm of
+        // them means something is fundamentally broken — exit cleanly rather
+        // than leave a half-dead overlay eating the user's mouse input.
         e.Handled = true;
+        if (++_dispatcherExceptionCount >= 10)
+        {
+            _log?.Error("Too many UI exceptions; shutting down.");
+            Shutdown();
+        }
     }
 }

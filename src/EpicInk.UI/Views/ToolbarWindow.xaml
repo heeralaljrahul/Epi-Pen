@@ -10,6 +10,7 @@
         Background="Transparent"
         Topmost="True"
         ShowInTaskbar="False"
+        ShowActivated="False"
         SizeToContent="WidthAndHeight">
 
   <Window.Resources>
@@ -30,8 +31,8 @@
 
     <!-- Current-color dot shown on the pen / highlighter / board icons. -->
     <Style x:Key="ColorDot" TargetType="Ellipse">
-      <Setter Property="Width" Value="7"/>
-      <Setter Property="Height" Value="7"/>
+      <Setter Property="Width" Value="6"/>
+      <Setter Property="Height" Value="6"/>
       <Setter Property="Fill" Value="{Binding SelectedColorHex}"/>
       <Setter Property="HorizontalAlignment" Value="Right"/>
       <Setter Property="VerticalAlignment" Value="Top"/>
@@ -45,13 +46,13 @@
           BorderThickness="1"
           CornerRadius="4"
           Padding="2">
-    <StackPanel Width="38">
+    <StackPanel Width="32">
 
       <!-- Logo: drag handle + menu -->
-      <Border x:Name="LogoButton" Background="#FF141414" CornerRadius="3" Height="34" Margin="1,1,1,3"
+      <Border x:Name="LogoButton" Background="#FF141414" CornerRadius="3" Height="30" Margin="1,1,1,3"
               Cursor="SizeAll" MouseLeftButtonDown="OnLogoMouseDown"
               ToolTip="menu (drag to move)">
-        <Viewbox Width="19" Height="19">
+        <Viewbox Width="16" Height="16">
           <Path Data="{StaticResource Icon.Logo}" Fill="White"/>
         </Viewbox>
       </Border>
@@ -85,15 +86,15 @@
       <ToggleButton Style="{StaticResource ToolToggle}"
                     IsChecked="{Binding SelectedTool, Converter={StaticResource EnumToBool}, ConverterParameter=Cursor}"
                     ToolTip="cursor (Ctrl+Shift+2)">
-        <Viewbox Width="17" Height="17">
+        <Viewbox Width="18" Height="18">
           <Path Style="{StaticResource IconPath}" Data="{StaticResource Icon.Cursor}"/>
         </Viewbox>
       </ToggleButton>
 
       <!-- Fade ink -->
       <ToggleButton x:Name="BtnFade" Style="{StaticResource ToolToggle}" ToolTip="fade ink">
-        <Grid Width="34" Height="30">
-          <Viewbox Width="17" Height="17">
+        <Grid Width="28" Height="26">
+          <Viewbox Width="18" Height="18">
             <Grid>
               <Path Style="{StaticResource IconPath}" Data="{StaticResource Icon.TimerBody}"/>
               <Path Data="{StaticResource Icon.Slash}"
@@ -121,7 +122,7 @@
             <ToggleButton Style="{StaticResource FlyoutToggle}" ToolTip="no fading"
                           Click="OnPopupItemClick"
                           IsChecked="{Binding FadeMode, Converter={StaticResource EnumToBool}, ConverterParameter=Disabled}">
-              <Viewbox Width="17" Height="17">
+              <Viewbox Width="18" Height="18">
                 <Grid>
                   <Path Style="{StaticResource IconPath}" Data="{StaticResource Icon.TimerBody}"/>
                   <Path Data="{StaticResource Icon.Slash}" Stroke="{DynamicResource Brush.Icon}" StrokeThickness="2.2"/>
@@ -131,7 +132,7 @@
             <ToggleButton Style="{StaticResource FlyoutToggle}" ToolTip="short (5 s)"
                           Click="OnPopupItemClick"
                           IsChecked="{Binding FadeMode, Converter={StaticResource EnumToBool}, ConverterParameter=Short}">
-              <Viewbox Width="17" Height="17">
+              <Viewbox Width="18" Height="18">
                 <Grid>
                   <Path Style="{StaticResource IconPath}" Data="{StaticResource Icon.TimerBody}"/>
                   <Path Style="{StaticResource IconPath}" Data="{StaticResource Icon.Pie25}"/>
@@ -141,7 +142,7 @@
             <ToggleButton Style="{StaticResource FlyoutToggle}" ToolTip="medium (15 s)"
                           Click="OnPopupItemClick"
                           IsChecked="{Binding FadeMode, Converter={StaticResource EnumToBool}, ConverterParameter=Medium}">
-              <Viewbox Width="17" Height="17">
+              <Viewbox Width="18" Height="18">
                 <Grid>
                   <Path Style="{StaticResource IconPath}" Data="{StaticResource Icon.TimerBody}"/>
                   <Path Style="{StaticResource IconPath}" Data="{StaticResource Icon.Pie50}"/>
@@ -151,7 +152,7 @@
             <ToggleButton Style="{StaticResource FlyoutToggle}" ToolTip="long (30 s)"
                           Click="OnPopupItemClick"
                           IsChecked="{Binding FadeMode, Converter={StaticResource EnumToBool}, ConverterParameter=Long}">
-              <Viewbox Width="17" Height="17">
+              <Viewbox Width="18" Height="18">
                 <Grid>
                   <Path Style="{StaticResource IconPath}" Data="{StaticResource Icon.TimerBody}"/>
                   <Path Style="{StaticResource IconPath}" Data="{StaticResource Icon.Pie75}"/>
@@ -161,7 +162,7 @@
             <ToggleButton Style="{StaticResource FlyoutToggle}" ToolTip="very long (60 s)"
                           Click="OnPopupItemClick"
                           IsChecked="{Binding FadeMode, Converter={StaticResource EnumToBool}, ConverterParameter=VeryLong}">
-              <Viewbox Width="17" Height="17">
+              <Viewbox Width="18" Height="18">
                 <Grid>
                   <Path Style="{StaticResource IconPath}" Data="{StaticResource Icon.TimerBody}"/>
                   <Path Style="{StaticResource IconPath}" Data="{StaticResource Icon.Pie100}"/>
@@ -176,8 +177,8 @@
       <ToggleButton Style="{StaticResource ToolToggle}"
                     IsChecked="{Binding SelectedTool, Converter={StaticResource EnumToBool}, ConverterParameter=Highlighter}"
                     ToolTip="highlighter (Ctrl+Shift+4)">
-        <Grid Width="34" Height="30">
-          <Viewbox Width="17" Height="17">
+        <Grid Width="28" Height="26">
+          <Viewbox Width="18" Height="18">
             <Path Style="{StaticResource IconPath}" Data="{StaticResource Icon.Highlighter}"/>
           </Viewbox>
           <Ellipse Style="{StaticResource ColorDot}"/>
@@ -188,8 +189,8 @@
       <ToggleButton Style="{StaticResource ToolToggle}"
                     IsChecked="{Binding SelectedTool, Converter={StaticResource EnumToBool}, ConverterParameter=Pen}"
                     ToolTip="pen (Ctrl+Shift+3)">
-        <Grid Width="34" Height="30">
-          <Viewbox Width="17" Height="17">
+        <Grid Width="28" Height="26">
+          <Viewbox Width="18" Height="18">
             <Path Style="{StaticResource IconPath}" Data="{StaticResource Icon.Pen}"/>
           </Viewbox>
           <Ellipse Style="{StaticResource ColorDot}"/>
@@ -207,14 +208,16 @@
             </Style.Triggers>
           </Style>
         </ToggleButton.Style>
-        <Grid Width="34" Height="30">
-          <Viewbox Width="17" Height="17">
+        <Grid Width="28" Height="26">
+          <Viewbox Width="18" Height="18">
             <Path Style="{StaticResource IconPath}" Data="{StaticResource Icon.Shapes}"/>
           </Viewbox>
           <Path Style="{StaticResource FlyoutCorner}"/>
         </Grid>
       </ToggleButton>
-      <Popup StaysOpen="False" Placement="Right" PlacementTarget="{Binding ElementName=BtnShapes}"
+      <Popup x:Name="ShapesPopup" StaysOpen="False" Placement="Right"
+             PlacementTarget="{Binding ElementName=BtnShapes}"
+             Opened="OnTextInputPopupOpened" Closed="OnTextInputPopupClosed"
              IsOpen="{Binding IsChecked, ElementName=BtnShapes, Mode=TwoWay}">
         <Border Style="{StaticResource FlyoutStrip}">
           <StackPanel>
@@ -287,14 +290,14 @@
       <ToggleButton Style="{StaticResource ToolToggle}"
                     IsChecked="{Binding SelectedTool, Converter={StaticResource EnumToBool}, ConverterParameter=Eraser}"
                     ToolTip="eraser (Ctrl+Shift+E)">
-        <Viewbox Width="17" Height="17">
+        <Viewbox Width="18" Height="18">
           <Path Style="{StaticResource IconPath}" Data="{StaticResource Icon.Eraser}"/>
         </Viewbox>
       </ToggleButton>
 
       <!-- Pen size -->
       <ToggleButton x:Name="BtnSize" Style="{StaticResource ToolToggle}" ToolTip="pen size">
-        <Grid Width="34" Height="30">
+        <Grid Width="28" Height="26">
           <Ellipse Width="5" Height="5" Fill="{DynamicResource Brush.Icon}"/>
           <Path Style="{StaticResource FlyoutCorner}"/>
         </Grid>
@@ -342,7 +345,7 @@
       <Button x:Name="BtnUndo" Style="{StaticResource ToolButton}" Command="{Binding UndoCommand}"
               MouseRightButtonUp="OnUndoRightClick"
               ToolTip="undo (Ctrl+Shift+6) — right-click: redo">
-        <Viewbox Width="17" Height="17">
+        <Viewbox Width="18" Height="18">
           <Path Style="{StaticResource IconPath}" Data="{StaticResource Icon.Undo}"/>
         </Viewbox>
       </Button>
@@ -350,7 +353,7 @@
       <!-- Clear screen -->
       <Button Style="{StaticResource ToolButton}" Command="{Binding ClearScreenCommand}"
               ToolTip="clear screen (Ctrl+Shift+7)">
-        <Viewbox Width="17" Height="17">
+        <Viewbox Width="18" Height="18">
           <Path Style="{StaticResource IconPath}" Data="{StaticResource Icon.Trash}"/>
         </Viewbox>
       </Button>
@@ -358,8 +361,8 @@
       <!-- Whiteboard / blackboard -->
       <ToggleButton x:Name="BtnBoard" Style="{StaticResource ToolToggle}"
                     ToolTip="whiteboard / blackboard (Ctrl+Shift+W)">
-        <Grid Width="34" Height="30">
-          <Viewbox Width="17" Height="17">
+        <Grid Width="28" Height="26">
+          <Viewbox Width="18" Height="18">
             <Path Style="{StaticResource IconPath}" Data="{StaticResource Icon.Board}"/>
           </Viewbox>
           <Ellipse Style="{StaticResource ColorDot}"/>
@@ -396,8 +399,8 @@
       <!-- Screenshot to file -->
       <ToggleButton x:Name="BtnShot" Style="{StaticResource ToolToggle}"
                     ToolTip="screenshot (Ctrl+Shift+S)">
-        <Grid Width="34" Height="30">
-          <Viewbox Width="17" Height="17">
+        <Grid Width="28" Height="26">
+          <Viewbox Width="18" Height="18">
             <Path Style="{StaticResource IconPath}" Data="{StaticResource Icon.Camera}"/>
           </Viewbox>
           <Path Style="{StaticResource FlyoutCorner}"/>
@@ -420,7 +423,7 @@
       <!-- Screenshot to clipboard -->
       <Button Style="{StaticResource ToolButton}" Command="{Binding CaptureToClipboardCommand}"
               ToolTip="copy screen to clipboard">
-        <Viewbox Width="17" Height="17">
+        <Viewbox Width="18" Height="18">
           <Path Style="{StaticResource IconPath}" Data="{StaticResource Icon.Clipboard}"/>
         </Viewbox>
       </Button>
@@ -437,7 +440,7 @@
                 Command="{Binding SelectColorCommand}" CommandParameter="#FF000000"/>
       </UniformGrid>
 
-      <ToggleButton x:Name="BtnColors" Height="26" Margin="1,0,1,1" Cursor="Hand"
+      <ToggleButton x:Name="BtnColors" Height="22" Margin="1,0,1,1" Cursor="Hand" Focusable="False"
                     FocusVisualStyle="{x:Null}" ToolTip="colors">
         <ToggleButton.Template>
           <ControlTemplate TargetType="ToggleButton">
@@ -446,8 +449,9 @@
           </ControlTemplate>
         </ToggleButton.Template>
       </ToggleButton>
-      <Popup StaysOpen="False" Placement="Right" PlacementTarget="{Binding ElementName=BtnColors}"
-             VerticalOffset="-210"
+      <Popup x:Name="ColorsPopup" StaysOpen="False" Placement="Right"
+             PlacementTarget="{Binding ElementName=BtnColors}" VerticalOffset="-200"
+             Opened="OnTextInputPopupOpened" Closed="OnTextInputPopupClosed"
              IsOpen="{Binding IsChecked, ElementName=BtnColors, Mode=TwoWay}">
         <Border Style="{StaticResource PopupPanel}" Padding="2">
           <StackPanel>

@@ -15,7 +15,13 @@ Multi-monitor · Global hotkeys · System tray · Auto-start · Dark & light the
 ## Features
 
 - **Transparent overlay** across the entire virtual desktop (all monitors), always on
-  top, never steals focus, fully click-through while the Cursor tool is active.
+  top, never steals focus, fully click-through while the Cursor tool is active. The
+  app always starts in Cursor mode, and Escape switches back to it at any time, so
+  the desktop is never accidentally blocked.
+- **Focus-safe toolbar**: the toolbar never activates (`WS_EX_NOACTIVATE`), so
+  clicking its buttons doesn't yank focus away from a fullscreen game or video.
+- **Tool-shaped cursors**: over the overlay the mouse pointer becomes the active
+  tool — a pencil or marker tinted with the current ink color, or an eraser.
 - **Tools**: pen, highlighter, text, line, rectangle, circle/ellipse, arrow,
   stroke eraser.
 - **Fading ink**: strokes can dissolve after 5 / 15 / 30 / 60 seconds.
@@ -34,8 +40,9 @@ Multi-monitor · Global hotkeys · System tray · Auto-start · Dark & light the
   (click the logo for the menu), remembers its position, dims when idle. Light theme
   by default; a dark variant is available in Settings.
 - **Global hotkeys**, fully configurable in Settings.
-- **System tray** icon with quick actions; the app keeps running when the toolbar is
-  closed.
+- **System tray** icon with quick actions. Closing the toolbar exits the whole app
+  (overlay included) — no orphaned overlay is ever left behind — and a second
+  instance refuses to start while one is already running.
 - **Launch on startup** via `HKCU\...\Run` (no elevation needed).
 - **Pressure-ready** input pipeline: stylus pressure is recorded per point.
 

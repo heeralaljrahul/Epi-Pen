@@ -61,7 +61,9 @@ public sealed class ToolStateServiceTests
         var restored = new ToolStateService();
         restored.LoadFrom(settings);
 
-        Assert.Equal(ToolType.Highlighter, restored.CurrentTool);
+        // The last tool is persisted, but startup is always passive (Cursor).
+        Assert.Equal(ToolType.Highlighter, settings.LastTool);
+        Assert.Equal(ToolType.Cursor, restored.CurrentTool);
         Assert.Equal("#FF123456", restored.ColorHex);
         Assert.Equal(FadeMode.Long, restored.FadeMode);
         Assert.Equal(40, restored.EraserSize);
@@ -70,14 +72,16 @@ public sealed class ToolStateServiceTests
     }
 
     [Fact]
-    public void LoadFrom_NeverRestoresCursorAsActiveTool()
+    public void LoadFrom_AlwaysStartsPassiveInCursorMode()
     {
+        // Restoring an input-capturing tool at startup would silently swallow
+        // every click on the desktop, so the app must always boot click-through.
         var settings = AppSettings.CreateDefault();
-        settings.LastTool = ToolType.Cursor;
+        settings.LastTool = ToolType.Highlighter;
 
         var state = new ToolStateService();
         state.LoadFrom(settings);
 
-        Assert.Equal(ToolType.Pen, state.CurrentTool);
+        Assert.Equal(ToolType.Cursor, state.CurrentTool);
     }
 }

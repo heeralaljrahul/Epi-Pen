@@ -135,7 +135,12 @@ public sealed class ToolStateService : IToolStateService
     public void LoadFrom(AppSettings settings)
     {
         ArgumentNullException.ThrowIfNull(settings);
-        _currentTool = settings.LastTool == ToolType.Cursor ? ToolType.Pen : settings.LastTool;
+
+        // The app always starts passive (Cursor mode) so the overlay is
+        // click-through until the user explicitly picks a drawing tool —
+        // starting with an input-capturing tool would silently swallow every
+        // click on the desktop right after launch.
+        _currentTool = ToolType.Cursor;
         _colorHex = settings.LastColorHex;
         _thicknessByTool[ToolType.Pen] = settings.PenThickness;
         _thicknessByTool[ToolType.Highlighter] = settings.HighlighterThickness;

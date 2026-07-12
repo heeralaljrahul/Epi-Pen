@@ -12,6 +12,13 @@ public interface IWindowEffectsService
     /// </summary>
     void ApplyOverlayStyles(nint hwnd);
 
+    /// <summary>
+    /// Applies the toolbar styles: <c>WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE</c>.
+    /// Clicking toolbar buttons must never pull focus away from the application
+    /// being annotated (a fullscreen game would minimize otherwise).
+    /// </summary>
+    void ApplyToolbarStyles(nint hwnd);
+
     /// <summary>Adds or removes <c>WS_EX_TRANSPARENT</c> so the window ignores or receives mouse input.</summary>
     void SetClickThrough(nint hwnd, bool clickThrough);
 

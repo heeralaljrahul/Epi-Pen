@@ -20,6 +20,14 @@ public sealed class WindowEffectsService : IWindowEffectsService
     }
 
     /// <inheritdoc />
+    public void ApplyToolbarStyles(nint hwnd)
+    {
+        long style = NativeMethods.GetWindowLongPtr(hwnd, NativeMethods.GWL_EXSTYLE);
+        style |= NativeMethods.WS_EX_TOOLWINDOW | NativeMethods.WS_EX_NOACTIVATE;
+        NativeMethods.SetWindowLongPtr(hwnd, NativeMethods.GWL_EXSTYLE, style);
+    }
+
+    /// <inheritdoc />
     public void SetClickThrough(nint hwnd, bool clickThrough) =>
         UpdateStyleFlag(hwnd, NativeMethods.WS_EX_TRANSPARENT, clickThrough);
 

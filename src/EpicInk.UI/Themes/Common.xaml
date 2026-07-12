@@ -12,8 +12,9 @@
 
   <!-- Full-width toolbar action button. -->
   <Style x:Key="ToolButton" TargetType="Button">
-    <Setter Property="Width" Value="36"/>
-    <Setter Property="Height" Value="32"/>
+    <Setter Property="Width" Value="30"/>
+    <Setter Property="Height" Value="28"/>
+    <Setter Property="Focusable" Value="False"/>
     <Setter Property="Margin" Value="0,1"/>
     <Setter Property="Foreground" Value="{DynamicResource Brush.Foreground}"/>
     <Setter Property="Background" Value="Transparent"/>
@@ -43,8 +44,9 @@
 
   <!-- Full-width toolbar toggle: red fill when the tool is selected. -->
   <Style x:Key="ToolToggle" TargetType="ToggleButton">
-    <Setter Property="Width" Value="36"/>
-    <Setter Property="Height" Value="32"/>
+    <Setter Property="Width" Value="30"/>
+    <Setter Property="Height" Value="28"/>
+    <Setter Property="Focusable" Value="False"/>
     <Setter Property="Margin" Value="0,1"/>
     <Setter Property="Foreground" Value="{DynamicResource Brush.Foreground}"/>
     <Setter Property="Background" Value="Transparent"/>
@@ -81,8 +83,9 @@
 
   <!-- An option cell inside a flyout strip: red fill when selected. -->
   <Style x:Key="FlyoutToggle" TargetType="ToggleButton">
-    <Setter Property="Width" Value="32"/>
-    <Setter Property="Height" Value="30"/>
+    <Setter Property="Width" Value="28"/>
+    <Setter Property="Height" Value="26"/>
+    <Setter Property="Focusable" Value="False"/>
     <Setter Property="Foreground" Value="{DynamicResource Brush.Foreground}"/>
     <Setter Property="Background" Value="Transparent"/>
     <Setter Property="Cursor" Value="Hand"/>
@@ -108,7 +111,8 @@
 
   <!-- Plain (non-toggle) flyout cell, e.g. the screenshot capture choices. -->
   <Style x:Key="FlyoutButton" TargetType="Button" >
-    <Setter Property="Height" Value="30"/>
+    <Setter Property="Height" Value="26"/>
+    <Setter Property="Focusable" Value="False"/>
     <Setter Property="Padding" Value="8,0"/>
     <Setter Property="Foreground" Value="{DynamicResource Brush.Foreground}"/>
     <Setter Property="Background" Value="Transparent"/>
@@ -144,7 +148,7 @@
   </Style>
 
   <Style x:Key="MenuItemButton" TargetType="Button" BasedOn="{StaticResource FlyoutButton}">
-    <Setter Property="Width" Value="140"/>
+    <Setter Property="Width" Value="130"/>
     <Setter Property="HorizontalContentAlignment" Value="Left"/>
     <Setter Property="Template">
       <Setter.Value>
@@ -165,9 +169,10 @@
 
   <!-- Large square swatch in the color palette flyout (edge-to-edge grid). -->
   <Style x:Key="PaletteSwatch" TargetType="Button">
-    <Setter Property="Width" Value="30"/>
-    <Setter Property="Height" Value="30"/>
+    <Setter Property="Width" Value="28"/>
+    <Setter Property="Height" Value="28"/>
     <Setter Property="Margin" Value="0"/>
+    <Setter Property="Focusable" Value="False"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
     <Setter Property="Template">
@@ -188,7 +193,7 @@
   <!-- Small quick-select swatch in the 2x2 block at the toolbar bottom. -->
   <Style x:Key="QuickSwatch" TargetType="Button" BasedOn="{StaticResource PaletteSwatch}">
     <Setter Property="Width" Value="Auto"/>
-    <Setter Property="Height" Value="13"/>
+    <Setter Property="Height" Value="11"/>
   </Style>
 
 </ResourceDictionary>
