@@ -1,0 +1,39 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.8.34330.188
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "EpicInk.Core", "src\EpicInk.Core\EpicInk.Core.csproj", "{8E5A2E1B-6C1E-4A7B-9A3B-1D2E3F405060}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "EpicInk.Infrastructure", "src\EpicInk.Infrastructure\EpicInk.Infrastructure.csproj", "{7D4B3C2A-5B0D-4F6A-8B2C-2E3F40506071}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "EpicInk.UI", "src\EpicInk.UI\EpicInk.UI.csproj", "{6C3A2B19-4A0C-4E59-9A1B-3F4050607182}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "EpicInk.Tests", "tests\EpicInk.Tests\EpicInk.Tests.csproj", "{5B291A08-390B-4D48-8A0A-405060718293}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8E5A2E1B-6C1E-4A7B-9A3B-1D2E3F405060}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8E5A2E1B-6C1E-4A7B-9A3B-1D2E3F405060}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8E5A2E1B-6C1E-4A7B-9A3B-1D2E3F405060}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8E5A2E1B-6C1E-4A7B-9A3B-1D2E3F405060}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7D4B3C2A-5B0D-4F6A-8B2C-2E3F40506071}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7D4B3C2A-5B0D-4F6A-8B2C-2E3F40506071}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7D4B3C2A-5B0D-4F6A-8B2C-2E3F40506071}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7D4B3C2A-5B0D-4F6A-8B2C-2E3F40506071}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6C3A2B19-4A0C-4E59-9A1B-3F4050607182}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6C3A2B19-4A0C-4E59-9A1B-3F4050607182}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6C3A2B19-4A0C-4E59-9A1B-3F4050607182}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6C3A2B19-4A0C-4E59-9A1B-3F4050607182}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5B291A08-390B-4D48-8A0A-405060718293}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5B291A08-390B-4D48-8A0A-405060718293}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5B291A08-390B-4D48-8A0A-405060718293}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5B291A08-390B-4D48-8A0A-405060718293}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

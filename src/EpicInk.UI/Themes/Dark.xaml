@@ -1,0 +1,15 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <SolidColorBrush x:Key="Brush.ToolbarBackground" Color="#EE23272E"/>
+  <SolidColorBrush x:Key="Brush.ToolbarBorder" Color="#FF3A404B"/>
+  <SolidColorBrush x:Key="Brush.Foreground" Color="#FFE8EAED"/>
+  <SolidColorBrush x:Key="Brush.SubtleText" Color="#FF9AA0A6"/>
+  <SolidColorBrush x:Key="Brush.Accent" Color="#FF1E88E5"/>
+  <SolidColorBrush x:Key="Brush.ButtonHover" Color="#FF343B47"/>
+  <SolidColorBrush x:Key="Brush.ButtonChecked" Color="#FF1E5B94"/>
+  <SolidColorBrush x:Key="Brush.PopupBackground" Color="#F5262B33"/>
+  <SolidColorBrush x:Key="Brush.WindowBackground" Color="#FF23272E"/>
+  <SolidColorBrush x:Key="Brush.InputBackground" Color="#FF2D323B"/>
+
+</ResourceDictionary>

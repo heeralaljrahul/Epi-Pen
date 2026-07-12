@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RootNamespace>EpicInk.Infrastructure</RootNamespace>
+    <!-- WinForms is referenced only for NotifyIcon, Screen and screenshot GDI+ APIs;
+         no WinForms UI is created. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- Required by the LibraryImport (source-generated P/Invoke) marshalling code. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Description>Windows-specific services for EpicInk: global hotkeys, window interop, JSON settings, screenshots, tray icon, startup registration and file logging.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EpicInk.Core\EpicInk.Core.csproj" />
+  </ItemGroup>
+
+</Project>

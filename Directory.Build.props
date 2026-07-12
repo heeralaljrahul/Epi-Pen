@@ -1,0 +1,17 @@
+<Project>
+
+  <!-- Settings shared by every project in the solution. -->
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- CS1591: missing XML comment — public APIs are documented, but generated members
+         (e.g. MVVM source generators) would otherwise produce noise. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <!-- Allows building the Windows-targeted projects from non-Windows build agents. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+</Project>
