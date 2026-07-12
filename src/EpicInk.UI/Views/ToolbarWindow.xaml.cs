@@ -49,7 +49,7 @@ public partial class ToolbarWindow : Window
         // The toolbar is the application's main window: closing it (however
         // that happens) must always take the tray icon and the overlay with it.
         // A lingering invisible overlay would keep eating mouse input.
-        Closing += (_, _) => Application.Current.Shutdown();
+        Closing += (_, _) => App.RequestExit();
     }
 
     private void OnSourceInitialized(object? sender, EventArgs e)

@@ -225,7 +225,7 @@ public sealed partial class ToolbarViewModel : ObservableObject
     private void OpenSettings() => SettingsRequested?.Invoke();
 
     [RelayCommand]
-    private void Exit() => Application.Current.Shutdown();
+    private void Exit() => App.RequestExit();
 
     /// <summary>Persists the toolbar position after the user finished dragging it.</summary>
     public void SaveToolbarPosition(double left, double top)

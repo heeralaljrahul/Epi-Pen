@@ -22,10 +22,40 @@ namespace EpicInk.UI;
 /// </summary>
 public partial class App : Application
 {
+    private static int _exitRequested;
+
     private ServiceProvider? _services;
     private ILogService? _log;
     private Mutex? _instanceMutex;
     private int _dispatcherExceptionCount;
+
+    /// <summary>
+    /// The single exit path for every quit gesture (tray menu, toolbar menu,
+    /// window close). Shutdown is deferred through the dispatcher so it never
+    /// runs inside a WinForms menu message loop (which can wedge WPF's
+    /// shutdown and leave a headless process alive), and a watchdog hard-kills
+    /// the process if a clean shutdown hangs for any reason.
+    /// </summary>
+    public static void RequestExit()
+    {
+        if (Interlocked.Exchange(ref _exitRequested, 1) == 1)
+        {
+            return;
+        }
+
+        var watchdog = new Thread(() =>
+        {
+            Thread.Sleep(TimeSpan.FromSeconds(5));
+            Environment.Exit(1);
+        })
+        {
+            IsBackground = true,
+            Name = "EpicInk.ExitWatchdog",
+        };
+        watchdog.Start();
+
+        Current.Dispatcher.InvokeAsync(() => Current.Shutdown());
+    }
 
     protected override async void OnStartup(StartupEventArgs e)
     {
@@ -80,6 +110,8 @@ public partial class App : Application
 
     protected override void OnExit(ExitEventArgs e)
     {
+        // Every step is best-effort with its own guard: one failing teardown
+        // must never block the ones after it, and exit must never hang.
         try
         {
             if (_services is not null)
@@ -87,21 +119,40 @@ public partial class App : Application
                 var settings = _services.GetRequiredService<ISettingsService>();
                 var toolState = (ToolStateService)_services.GetRequiredService<IToolStateService>();
                 toolState.SaveTo(settings.Current);
-                settings.SaveAsync().GetAwaiter().GetResult();
-                _log?.Info("EpicInk exiting; settings saved.");
+                if (!settings.SaveAsync().Wait(TimeSpan.FromSeconds(3)))
+                {
+                    _log?.Warn("Shutdown: settings save timed out and was skipped.");
+                }
+                else
+                {
+                    _log?.Info("EpicInk exiting; settings saved.");
+                }
             }
         }
         catch (Exception ex)
         {
             _log?.Error("Shutdown: saving settings failed.", ex);
         }
-        finally
+
+        try
         {
+            // Disposes the tray icon (removes it immediately), unregisters all
+            // hotkeys and destroys their message window, and closes the log.
             _services?.Dispose();
-            _instanceMutex?.Dispose();
+        }
+        catch (Exception)
+        {
+            // The log service may already be gone; nothing sensible to do.
         }
 
+        _instanceMutex?.Dispose();
         base.OnExit(e);
+
+        // The final guarantee the process actually dies: no stray foreground
+        // thread (WinForms menus, clipboard/COM, anything third-party) may keep
+        // a zombie EpicInk alive — that would also keep the built exe locked
+        // and break the next Visual Studio build.
+        Environment.Exit(0);
     }
 
     private static ServiceProvider ConfigureServices()
@@ -156,7 +207,7 @@ public partial class App : Application
         tray.ToggleOverlayRequested += () => toolState.InkVisible = !toolState.InkVisible;
         tray.WhiteboardRequested += () => toolbarVm.ToggleWhiteboardCommand.Execute(null);
         tray.SettingsRequested += ShowSettingsDialog;
-        tray.ExitRequested += Shutdown;
+        tray.ExitRequested += RequestExit;
         tray.Initialize();
     }
 
@@ -227,7 +278,7 @@ public partial class App : Application
         if (++_dispatcherExceptionCount >= 10)
         {
             _log?.Error("Too many UI exceptions; shutting down.");
-            Shutdown();
+            RequestExit();
         }
     }
 }
