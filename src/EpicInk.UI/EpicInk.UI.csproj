@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RootNamespace>EpicInk.UI</RootNamespace>
+    <AssemblyName>EpicInk</AssemblyName>
+    <UseWPF>true</UseWPF>
+    <!-- WinForms flows in from Infrastructure (tray icon, screenshots); declared
+         explicitly for clarity. No WinForms UI is created. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Description>EpicInk — draw, highlight and annotate on top of anything on screen.</Description>
+    <Version>1.0.0</Version>
+    <!-- WFAC010 is a WinForms-only analyzer; this is a WPF app, so per-monitor DPI
+         awareness is correctly declared in app.manifest. -->
+    <NoWarn>$(NoWarn);WFAC010</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The WinForms SDK injects implicit usings that collide with WPF types
+         (Application, Point, Pen, Color, …). This is a WPF project; WinForms is
+         referenced for the infrastructure services only. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EpicInk.Core\EpicInk.Core.csproj" />
+    <ProjectReference Include="..\EpicInk.Infrastructure\EpicInk.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

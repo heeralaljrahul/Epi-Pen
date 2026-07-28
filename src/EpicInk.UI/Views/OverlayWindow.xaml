@@ -1,0 +1,47 @@
+<Window x:Class="EpicInk.UI.Views.OverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:EpicInk.UI.Controls"
+        Title="EpicInk Overlay"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False">
+
+  <!-- RootGrid's background switches between null (click-through by pixel) and an
+       almost-invisible brush that guarantees hit-testing while a tool is active. -->
+  <Grid x:Name="RootGrid">
+
+    <!-- Whiteboard / blackboard backdrop -->
+    <Border x:Name="BoardBackdrop" Visibility="Collapsed"/>
+
+    <!-- All committed annotations plus the live stroke -->
+    <controls:AnnotationCanvas x:Name="InkCanvas"/>
+
+    <!-- Transient UI: highlight-cursor halo, inline text editor, region rubber band -->
+    <Canvas x:Name="TransientLayer" IsHitTestVisible="False">
+      <Ellipse x:Name="CursorHalo" Visibility="Collapsed" IsHitTestVisible="False">
+        <Ellipse.Fill>
+          <RadialGradientBrush>
+            <GradientStop Color="#FFFFE082" Offset="0.0"/>
+            <GradientStop Color="#66FFC107" Offset="0.75"/>
+            <GradientStop Color="#00FFC107" Offset="1.0"/>
+          </RadialGradientBrush>
+        </Ellipse.Fill>
+      </Ellipse>
+
+      <Rectangle x:Name="RegionRect"
+                 Visibility="Collapsed"
+                 Stroke="#FF1E88E5"
+                 StrokeThickness="1.5"
+                 StrokeDashArray="4 3"
+                 Fill="#221E88E5"/>
+    </Canvas>
+
+    <!-- Text editing needs hit-testing, so it lives on its own layer -->
+    <Canvas x:Name="TextEditLayer"/>
+  </Grid>
+</Window>
